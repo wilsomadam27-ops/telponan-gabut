@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bisa Telpon Viona?</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1f2933, #111827);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+    .card {
+      background: #1f2933;
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      max-width: 340px;
+      width: 100%;
+    }
+    h1 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s, opacity 0.2s;
+      position: relative;
+    }
+    button:hover {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+    .yes {
+      background: #22c55e;
+      color: #000;
+    }
+    .no {
+      background: #ef4444;
+      color: #000;
+      position: absolute;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      min-height: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Bisa telpon Viona apa kaga? 🤨<br>Gabut.</h1>
+    <button class="yes" onclick="telpon()">Bisa</button>
+    <button class="no" id="noBtn">Kaga</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    // GANTI nomor ini (format internasional, tanpa +)
+    const nomorWA = "6289612799336";
+
+    function telpon() {
+      document.getElementById('result').textContent = 'Gas. Aku nelpon ya.';
+      setTimeout(() => {
+        window.location.href = `https://wa.me/${nomorWA}?text=Bisa%20telponan%20nggak?%20Aku%20gabut.`;
+      }, 800);
+    }
+
+    // Tombol KAGA kabur
+    const noBtn = document.getElementById('noBtn');
+    noBtn.addEventListener('mouseover', () => {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    });
+  </script>
+</body>
+</html>
